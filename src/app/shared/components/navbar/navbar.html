@@ -1,0 +1,52 @@
+
+<header class="navbar">
+  <div class="navbar-container">
+
+    <a href="#inicio" class="logo" (click)="fecharMenu()">
+      <div class="logo-icon">
+        SR
+      </div>
+
+      <div class="logo-text">
+        <span>Suzane Ramos</span>
+        <small>ESTÉTICA AVANÇADA</small>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#inicio">Início</a>
+      <a href="#procedimentos">Procedimentos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#contato" class="booking-button">
+      Agendar horário
+    </a>
+
+    <button
+      class="menu-button"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAberto"
+      aria-label="Alternar menu"
+    >
+      {{ menuAberto ? '✕' : '☰' }}
+    </button>
+
+  </div>
+
+  <nav class="mobile-menu" [class.aberto]="menuAberto">
+
+    <a href="#inicio" (click)="fecharMenu()">Início</a>
+    <a href="#procedimentos" (click)="fecharMenu()">Procedimentos</a>
+    <a href="#sobre" (click)="fecharMenu()">Sobre</a>
+    <a href="#depoimentos" (click)="fecharMenu()">Depoimentos</a>
+    <a href="#contato" (click)="fecharMenu()">Contato</a>
+
+    <a href="#contato" class="booking-button" (click)="fecharMenu()">
+      Agendar avaliação
+    </a>
+
+  </nav>
+</header>

@@ -1,0 +1,151 @@
+
+:host {
+  display: block;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  background: rgba(239, 225, 223, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 182, 170, 0.4);
+}
+
+.navbar-container {
+  max-width: 1280px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #4A3734;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #89645E;
+  border: 1px solid rgba(137, 100, 94, 0.3);
+
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text span {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.logo-text small {
+  margin-top: 4px;
+  color: #89645E;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a,
+.mobile-menu a {
+  color: #4A3734;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+  color: #89645E;
+}
+
+
+.booking-button {
+  padding: 11px 22px;
+  border-radius: 30px;
+
+  background: #89645E;
+  color: white !important;
+  text-decoration: none;
+  font-size: 14px;
+
+  transition: background 0.3s;
+}
+
+.booking-button:hover {
+  background: #4A3734;
+}
+
+
+.menu-button,
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  .nav-links,
+  .navbar-container > .booking-button {
+    display: none;
+  }
+
+  .menu-button {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #4A3734;
+    font-size: 27px;
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 24px 28px;
+    background: rgba(239, 225, 223, 0.98);
+  }
+
+  .mobile-menu.aberto {
+    display: flex;
+  }
+
+  .mobile-menu a {
+    font-size: 16px;
+  }
+
+  .mobile-menu .booking-button {
+    text-align: center;
+  }
+}
