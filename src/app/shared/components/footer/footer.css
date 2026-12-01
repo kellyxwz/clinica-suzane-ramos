@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.footer {
+  width: 100%;
+  background-color: #EFE1DF;
+  color: #4A3734;
+  border-top: 1px solid rgba(201, 182, 170, 0.4);
+}
+
+
+.footer-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 24px 45px;
+
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1.2fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+
+.footer-brand img {
+  width: 180px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.footer-brand p {
+  max-width: 280px;
+  color: #89645E;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+.footer h3 {
+  margin: 0 0 22px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #4A3734;
+}
+
+
+.footer-navigation,
+.footer-contact,
+.footer-hours,
+.footer-location {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.footer-navigation a,
+.footer-contact a {
+  margin-bottom: 13px;
+  color: #89645E;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-navigation a:hover,
+.footer-contact a:hover {
+  color: #4A3734;
+}
+
+
+.footer-contact p,
+.footer-hours p {
+  margin: 0 0 13px;
+  color: #89645E;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+.footer-location iframe {
+  width: 100%;
+  max-width: 350px;
+  height: 220px;
+  border: 0;
+  border-radius: 12px;
+}
+
+
+.footer-bottom {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 24px;
+
+  border-top: 1px solid rgba(137, 100, 94, 0.2);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #89645E;
+  font-size: 12px;
+}
+
+
+@media (max-width: 1000px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 30px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 45px 24px 35px;
+  }
+
+  .footer-brand img {
+    width: 160px;
+  }
+
+  .footer-location iframe {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
+  }
+}
