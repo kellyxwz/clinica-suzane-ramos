@@ -1,0 +1,275 @@
+.procedimentos {
+  width: 100%;
+  padding: 100px 24px;
+  background-color: #EFE1DF;
+}
+
+.procedimentos-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.procedimentos-header {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.procedimentos-subtitulo {
+  display: block;
+  margin-bottom: 14px;
+  color: #89645E;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.procedimentos-header h2 {
+  margin: 0 0 18px;
+  color: #4A3734;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+}
+
+.procedimentos-header h2 span {
+  color: #A77B72;
+}
+
+.procedimentos-header p {
+  color: #6F5A55;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+.procedimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+
+.procedimento-card {
+  height: 360px;
+  perspective: 1200px;
+}
+
+.procedimento-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.procedimento-card:hover .procedimento-card-inner {
+  transform: rotateY(180deg);
+}
+
+
+.procedimento-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(137, 100, 94, 0.2);
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+
+.procedimento-front {
+  background-color: #F8EFEB;
+}
+
+.procedimento-imagem {
+  position: absolute;
+  inset: 0 0 20%;
+  overflow: hidden;
+}
+
+.procedimento-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.procedimento-card:hover .procedimento-imagem img {
+  transform: scale(1.04);
+}
+
+
+.procedimento-imagem::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 239, 235, 0),
+    rgba(248, 239, 235, 0.65) 55%,
+    #F8EFEB 100%
+  );
+}
+
+
+.procedimento-informacoes {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20px 22px 22px;
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 239, 235, 0),
+    #F8EFEB 28%
+  );
+}
+
+.procedimento-identificacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.procedimento-numero {
+  color: #4A3734;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.procedimento-categoria {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background-color: #DCC0B8;
+  color: #5D423D;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.procedimento-informacoes h3 {
+  margin: 12px 0 10px;
+  color: #4A3734;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.card-descobrir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #4A3734;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.card-descobrir span {
+  transition: transform 0.3s ease;
+}
+
+.card-descobrir:hover span {
+  transform: translateX(5px);
+}
+
+
+.procedimento-back {
+  display: flex;
+  align-items: center;
+  padding: 25px;
+  background-color: #DDBBB5;
+  transform: rotateY(180deg);
+}
+
+.procedimento-back-conteudo {
+  width: 100%;
+}
+
+.procedimento-back h3 {
+  margin: 22px 0 15px;
+  color: #4A3734;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.procedimento-back p {
+  margin-bottom: 25px;
+  color: #4A3734;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.card-agendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 30px;
+  background-color: #89645E;
+  color: #FFF8F5;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.card-agendar:hover {
+  background-color: #6F4D48;
+}
+
+.card-voltar {
+  display: block;
+  margin: 16px auto 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #5D423D;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+@media (max-width: 900px) {
+  .procedimentos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .procedimentos {
+    padding: 75px 20px;
+  }
+
+  .procedimentos-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .procedimento-card {
+    height: 360px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .procedimento-card-inner,
+  .procedimento-imagem img {
+    transition: none;
+  }
+}

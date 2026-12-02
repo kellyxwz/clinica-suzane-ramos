@@ -1,0 +1,96 @@
+<section class="procedimentos" id="procedimentos">
+
+  <div class="procedimentos-container">
+
+    <div class="procedimentos-header">
+      <span class="procedimentos-subtitulo">
+        CUIDADO EM CADA DETALHE
+      </span>
+
+      <h2>
+        Conheça nossos <span>procedimentos</span>
+      </h2>
+
+      <p>
+        Cada pessoa é única. Por isso, os tratamentos são pensados
+        de acordo com suas necessidades, características e objetivos.
+      </p>
+    </div>
+
+    <div class="procedimentos-grid">
+
+      @for (procedimento of procedimentos; track procedimento.categoria) {
+
+        <article
+          class="procedimento-card"
+          [class.virado]="procedimento.virado"
+        >
+
+          <div class="procedimento-card-inner">
+
+            <div class="procedimento-face procedimento-front">
+
+              <div class="procedimento-imagem">
+                <img
+                  [src]="procedimento.imagem"
+                  [alt]="'Imagem ilustrativa de ' + procedimento.nome"
+                >
+              </div>
+
+              <div class="procedimento-informacoes">
+
+                <div class="procedimento-identificacao">
+
+                  <span class="procedimento-categoria">
+                    {{ procedimento.categoria }}
+                  </span>
+                </div>
+
+                <h3>{{ procedimento.nome }}</h3>
+
+                <button
+                  type="button"
+                  class="card-descobrir"
+                  (click)="alternarCard(procedimento)"
+                  [attr.aria-expanded]="procedimento.virado"
+                >
+                  Descobrir mais
+                  <span>→</span>
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="procedimento-face procedimento-back">
+
+              <div class="procedimento-back-conteudo">
+
+                <div class="procedimento-identificacao">
+                
+
+                  <span class="procedimento-categoria">
+                    {{ procedimento.categoria }}
+                  </span>
+                </div>
+
+                <h3>{{ procedimento.nome }}</h3>
+
+                <p>{{ procedimento.descricao }}</p>
+            
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
